@@ -8,7 +8,8 @@
   --text: #f3f3ee;
   --soft: #c9cbc2;
   --muted: #a4a79c;
-  --lime: #cdf23a;
+  --teal: #2bb3b9;       /* links: the logo's teal, lighter, as in the app */
+  --logo: #0d8f97;
 }
 
 * { box-sizing: border-box; }
@@ -31,29 +32,22 @@ header {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 4px 24px;
+  gap: 4px 16px;
   padding: 20px 0;
 }
 
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  color: var(--text);
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-decoration: none;
-}
-
-.brand svg { width: 24px; height: 24px; fill: var(--lime); }
+/* The gym's logo. Its small letters are white here and black on paper. */
+.brand { display: inline-flex; align-items: center; min-height: 44px; }
+.brand svg { display: block; width: auto; height: 32px; }
+.brand .name { fill: var(--logo); }
+.brand .place { fill: var(--text); fill-rule: evenodd; }
+@media (min-width: 560px) { .brand svg { height: 44px; } }
 
 nav { display: flex; flex-wrap: wrap; gap: 0 20px; }
 nav a { display: inline-flex; align-items: center; min-height: 44px; }
 
-a { color: var(--lime); text-underline-offset: 3px; }
-a:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; border-radius: 4px; }
+a { color: var(--teal); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
 
 h1 {
   margin: 28px 0 10px;
@@ -82,13 +76,13 @@ strong { color: var(--text); }
 article + article { margin-top: 72px; border-top: 1px solid var(--edge); padding-top: 28px; }
 
 /* Still to be filled in. None may be left when the page is published. */
-mark { padding: 1px 6px; background: var(--lime); color: var(--page); border-radius: 4px; }
+mark { padding: 1px 6px; background: var(--teal); color: var(--page); border-radius: 4px; }
 
 footer { margin-top: 72px; padding: 24px 0 40px; border-top: 1px solid var(--edge); color: var(--muted); font-size: 15px; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 @media print {
-  :root { color-scheme: light; --page: #fff; --panel: #fff; --edge: #bbb; --text: #000; --soft: #000; --muted: #333; --lime: #000; }
+  :root { color-scheme: light; --page: #fff; --panel: #fff; --edge: #bbb; --text: #000; --soft: #000; --muted: #333; --teal: #000; }
   nav { display: none; }
 }
